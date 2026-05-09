@@ -1,0 +1,26 @@
+MACROS := $(shell ls ./librelane/macros)
+
+FINAL = $(foreach macro,$(MACROS),$(subst MACRO,$(macro),final/MACRO/metrics.csv))
+PNR_FINAL = $(foreach macro,$(MACROS),$(subst MACRO,$(macro),librelane/macros/MACRO/runs/pnr/final/metrics.csv))
+ATPG_FINAL = $(foreach macro,$(MACROS),$(subst MACRO,$(macro),librelane/macros/MACRO/runs/atpg/final/metrics.csv))
+TEST_FINAL = $(foreach macro,$(MACROS),$(subst MACRO,$(macro),librelane/macros/MACRO/runs/test/final/metrics.csv))
+
+PDK := gf180mcuD
+
+all: $(MACROS)
+
+$(MACROS): %: final/%/metrics.csv
+
+$(FINAL): final/%/metrics.csv : librelane/macros/%/runs/test/final/metrics.csv
+	rm -rf $$(dirname $@)
+	mkdir -p final
+	cp -r $$(dirname $<) $$(dirname $@)
+
+$(TEST_FINAL): librelane/macros/%/runs/test/final/metrics.csv : librelane/macros/%/config.yaml librelane/macros/%/runs/atpg/final/metrics.csv 
+	librelane --pdk $(PDK) $< --overwrite --run-tag test --flow DifettoTest -i $$(librelane.state latest librelane/macros/$*/runs/atpg)
+
+$(ATPG_FINAL): librelane/macros/%/runs/atpg/final/metrics.csv : librelane/macros/%/config.yaml librelane/macros/%/runs/pnr/final/metrics.csv 
+	librelane --pdk $(PDK) $< --overwrite --run-tag atpg --flow DifettoATPG -i $$(librelane.state latest librelane/macros/$*/runs/pnr)
+
+$(PNR_FINAL): librelane/macros/%/runs/pnr/final/metrics.csv : librelane/macros/%/config.yaml
+	librelane --pdk $(PDK) $< --overwrite --run-tag pnr

@@ -43,6 +43,52 @@
         "type": "github"
       }
     },
+    "difetto": {
+      "inputs": {
+        "librelane": [
+          "librelane"
+        ],
+        "nl2bench": "nl2bench"
+      },
+      "locked": {
+        "lastModified": 1778348055,
+        "narHash": "sha256-mTm9QD9q9VMwVG5RmUqHoj9HUhoEcVSqWNsYX5TSayg=",
+        "owner": "donn",
+        "repo": "difetto",
+        "rev": "b1add985a1d40b6269107e4854bb386fb46a9435",
+        "type": "github"
+      },
+      "original": {
+        "owner": "donn",
+        "repo": "difetto",
+        "type": "github"
+      }
+    },
+    "fenix": {
+      "inputs": {
+        "nixpkgs": [
+          "difetto",
+          "nl2bench",
+          "quaigh",
+          "naersk",
+          "nixpkgs"
+        ],
+        "rust-analyzer-src": "rust-analyzer-src"
+      },
+      "locked": {
+        "lastModified": 1752475459,
+        "narHash": "sha256-z6QEu4ZFuHiqdOPbYss4/Q8B0BFhacR8ts6jO/F/aOU=",
+        "owner": "nix-community",
+        "repo": "fenix",
+        "rev": "bf0d6f70f4c9a9cf8845f992105652173f4b617f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "fenix",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "locked": {
         "lastModified": 1733328505,
@@ -65,17 +111,41 @@
         "nix-eda": "nix-eda"
       },
       "locked": {
-        "lastModified": 1774453904,
-        "narHash": "sha256-BZmoneeMpnnQ2wUb5sorLFsFZsLaKclhAtCIiMsW8Qc=",
+        "lastModified": 1775150546,
+        "narHash": "sha256-JxWuaOBhkjjw4sp7l++QF+0EzGIhPAOaJcKwwmdTg+w=",
         "owner": "librelane",
         "repo": "librelane",
-        "rev": "69b2067bd2b5eb89b84649b76e9edaa9e51e6735",
+        "rev": "c82049f0234a49bbf72ebcc89539529f31d8997e",
         "type": "github"
       },
       "original": {
         "owner": "librelane",
-        "ref": "3.0.0",
+        "ref": "3.0.2",
         "repo": "librelane",
+        "type": "github"
+      }
+    },
+    "naersk": {
+      "inputs": {
+        "fenix": "fenix",
+        "nixpkgs": [
+          "difetto",
+          "nl2bench",
+          "quaigh",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1763384566,
+        "narHash": "sha256-r+wgI+WvNaSdxQmqaM58lVNvJYJ16zoq+tKN20cLst4=",
+        "owner": "nix-community",
+        "repo": "naersk",
+        "rev": "d4155d6ebb70fbe2314959842f744aa7cabbbf6a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "naersk",
         "type": "github"
       }
     },
@@ -114,9 +184,75 @@
         "type": "github"
       }
     },
+    "nl2bench": {
+      "inputs": {
+        "nix-eda": [
+          "difetto",
+          "librelane",
+          "nix-eda"
+        ],
+        "quaigh": "quaigh"
+      },
+      "locked": {
+        "lastModified": 1777493983,
+        "narHash": "sha256-QY90b9hKxAt68xYvRbcMXbDrLTQwsx9TpG8+CGG8iK8=",
+        "owner": "donn",
+        "repo": "nl2bench",
+        "rev": "0c5aadc0119c6178357102f7eb8ff2bdb0dc8a12",
+        "type": "github"
+      },
+      "original": {
+        "owner": "donn",
+        "repo": "nl2bench",
+        "type": "github"
+      }
+    },
+    "quaigh": {
+      "inputs": {
+        "naersk": "naersk",
+        "nixpkgs": [
+          "difetto",
+          "nl2bench",
+          "nix-eda",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1768613600,
+        "narHash": "sha256-dcGI2FVd0SyrN5RaZXc5VrYY37pKtb/pZhNSV7MtNGE=",
+        "owner": "donn",
+        "repo": "quaigh",
+        "rev": "994aef4a5100ef3756032af86c51df1f932dd601",
+        "type": "github"
+      },
+      "original": {
+        "owner": "donn",
+        "ref": "nixos_25.11",
+        "repo": "quaigh",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
+        "difetto": "difetto",
         "librelane": "librelane"
+      }
+    },
+    "rust-analyzer-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1752428706,
+        "narHash": "sha256-EJcdxw3aXfP8Ex1Nm3s0awyH9egQvB2Gu+QEnJn2Sfg=",
+        "owner": "rust-lang",
+        "repo": "rust-analyzer",
+        "rev": "591e3b7624be97e4443ea7b5542c191311aa141d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rust-lang",
+        "ref": "nightly",
+        "repo": "rust-analyzer",
+        "type": "github"
       }
     }
   },

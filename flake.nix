@@ -1,21 +1,15 @@
 {
-  nixConfig = {
-    extra-substituters = [
-      "https://nix-cache.fossi-foundation.org"
-    ];
-    extra-trusted-public-keys = [
-      "nix-cache.fossi-foundation.org:3+K59iFwXqKsL7BNu6Guy0v+uTlwsxYQxjspXzqLYQs="
-    ];
-  };
-
   inputs = {
-    librelane.url = "github:librelane/librelane/3.0.0";
+    librelane.url = "github:librelane/librelane/3.0.2";
+    difetto.url = "github:donn/difetto";
+    difetto.inputs.librelane.follows = "librelane";
   };
 
   outputs =
     {
       self,
       librelane,
+      difetto,
       ...
     }:
     let
@@ -34,6 +28,7 @@
             nix-eda.overlays.default
             devshell.overlays.default
             librelane.overlays.default
+            difetto.overlays.default
           ];
         }
       );
@@ -51,6 +46,8 @@
         {
           default = pkgs.librelane-shell.override ({
             extra-packages = with pkgs; [
+              quaigh python3.pkgs.nl2bench
+
               # Utilities
               gnumake
               gnugrep
@@ -76,6 +73,9 @@
                 # For logo generation
                 pillow
               ];
+
+            librelane-plugins = ps: with ps; [librelane-plugin-difetto];
+            librelane-extra-python-interpreter-packages = ps: with ps; [bitarray marshmallow-dataclass];
           });
         }
       );

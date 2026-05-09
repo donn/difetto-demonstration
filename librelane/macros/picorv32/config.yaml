@@ -1,0 +1,40 @@
+DESIGN_NAME: picorv32
+VERILOG_FILES: dir::../../../src/picorv32.sv
+CLOCK_PORT: clk
+CLOCK_PERIOD: 35
+FP_CORE_UTIL: 50
+FP_PDN_MULTILAYER: false
+RT_MAX_LAYER: Metal4
+SYNTH_WRITE_NOATTR: false
+SYNTH_PARAMETERS:
+  - "STACKADDR=2048"
+  - "PROGADDR_RESET=32'h00100000"
+  - "PROGADDR_IRQ=32'h00000000"
+  - "BARREL_SHIFTER=1"
+  - "COMPRESSED_ISA=1"
+  - "ENABLE_COUNTERS=1"
+  - "ENABLE_MUL=1"
+  - "ENABLE_DIV=1"
+  - "ENABLE_FAST_MUL=0"
+  - "ENABLE_IRQ=1"
+  - "ENABLE_IRQ_QREGS=0"
+
+# DFT
+DFT_TEST_MODE_WIRE: tm
+DFT_TEST_CLOCK_WIRE: clk
+DFT_SCAN_IN_PATTERN: sci
+DFT_SCAN_OUT_PATTERN: sco
+DFT_SCAN_ENABLE_PATTERN: sce 
+scl::gf180mcu_fd_sc_mcu7t5v0:
+  DFT_JSON_MAPPING: dir::../../gf180mcu_fd_sc_mcu7t5v0_mapping.json
+DFT_BSCAN_EXCLUDE_IO:
+  - clk
+  - tm
+  - "!resetn"
+  - sce
+  - sci
+  - sco
+DFT_COCOTB_TIMESCALE: ["1ns", "100ps"]
+
+meta:
+  flow: DifettoPNR
